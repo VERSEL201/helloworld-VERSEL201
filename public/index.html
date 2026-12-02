@@ -53,7 +53,20 @@
   <h1>Hello World！我是【versel201】，我的第一个AI开发的网站</h1>
   <div class="time-box">
     <span class="label">当前服务器时间</span>
-    <span class="value" id="server-time">{{SERVER_TIME}}</span>
+    <span class="value" id="server-time">加载中…</span>
   </div>
+  <script>
+    // 本地静态预览时由浏览器渲染时间；Vercel 部署后由 api/index.js 注入服务器时间
+    document.getElementById('server-time').textContent = new Date().toLocaleString('zh-CN', {
+      timeZone: 'Asia/Shanghai',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    });
+  </script>
 </body>
 </html>

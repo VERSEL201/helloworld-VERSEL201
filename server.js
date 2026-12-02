@@ -1,34 +1,20 @@
-// server.js —— 极简 Node.js HTTP 服务器（零第三方依赖，开箱即跑）
+// server.js —— 本地运行用的 Node.js HTTP 服务器（零第三方依赖）
+// 本地运行：node server.js，访问 http://localhost:3000
+// 部署到 Vercel 后，由 api/index.js 这个 Serverless Function 提供服务，本文件仅用于本地开发预览。
+
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const PORT = 3000;
 const HOST = '0.0.0.0'; // 监听所有网卡，局域网内也可访问
 
 const server = http.createServer((req, res) => {
-  // 只处理首页请求，其余路径一律返回 404
   if (req.url === '/' || req.url === '/index.html') {
     try {
-      // 读取 HTML 模板
       const htmlPath = path.join(__dirname, 'public', 'index.html');
-      let html = fs.readFileSync(htmlPath, 'utf-8');
-
-      // 生成当前服务器时间（东八区）
-      const serverTime = new Date().toLocaleString('zh-CN', {
-        timeZone: 'Asia/Shanghai',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      });
-
-      // 用服务器时间替换模板中的占位符
-      html = html.replace('{{SERVER_TIME}}', serverTime);
-
+      const html = fs.readFileSync(htmlPath, 'utf-8');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(html);
     } catch (err) {
@@ -52,7 +38,6 @@ server.listen(PORT, HOST, () => {
 
 // 获取本机局域网 IP（用于提示，不影响功能）
 function getLocalIP() {
-  const os = require('os');
   const nets = os.networkInterfaces();
   for (const name of Object.keys(nets)) {
     for (const net of nets[name]) {
